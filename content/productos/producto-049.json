@@ -2,6 +2,8 @@
   "id": 49,
   "title": "Minolta Maxxum 330si RZ + Quantaray MX AF 28-80mm f/3.5-5.6 Aspherical",
   "price": "$220.000",
+  "hidden": true,
+  "orden": 200,
   "category": [
     "Cámaras analógicas",
     "Minolta"
@@ -14,8 +16,7 @@
     "IMG-20260724-WA0024.jpg",
     "IMG-20260724-WA0025.jpg",
     "IMG-20260724-WA0026.jpg",
-    "/images/IMG-20260724-WA0027.jpg"
+    "IMG-20260724-WA0027.jpg"
   ],
-  "thumb": "images/IMG-20260724-WA0022.jpg",
-  "orden": 200
+  "thumb": "IMG-20260724-WA0022.jpg"
 }

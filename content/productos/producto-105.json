@@ -2,6 +2,8 @@
   "id": 105,
   "title": "Olympus Trip 200 35mm Point & Shoot",
   "price": "$100.000",
+  "hidden": true,
+  "orden": 440,
   "category": [
     "Cámaras point and shoot",
     "Olympus"
@@ -14,6 +16,5 @@
     "IMG-20260814-WA0016.jpg",
     "IMG-20260814-WA0017.jpg"
   ],
-  "thumb": "images/IMG-20260814-WA0014.jpg",
-  "orden": 440
+  "thumb": "IMG-20260814-WA0014.jpg"
 }
