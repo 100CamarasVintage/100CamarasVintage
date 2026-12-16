@@ -2,6 +2,8 @@
   "id": 201,
   "title": "Olympus ∞ Stylus Zoom 140 All-Weather 35mm",
   "price": "$300.000",
+  "hidden": true,
+  "orden": 430,
   "category": [
     "Cámaras point and shoot",
     "Olympus"
@@ -17,6 +19,5 @@
     "IMG-20260912-WA0169.jpg",
     "IMG-20260912-WA0170.jpg"
   ],
-  "thumb": "/images/IMG-20260912-WA0165.jpg",
-  "orden": 430
+  "thumb": "IMG-20260912-WA0165.jpg"
 }
