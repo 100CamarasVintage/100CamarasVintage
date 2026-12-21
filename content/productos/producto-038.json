@@ -2,7 +2,7 @@
   "id": 38,
   "title": "Olympus Black 35 mm",
   "price": "$150.000",
-  "hidden": false,
+  "hidden": true,
   "orden": 120,
   "category": [
     "Cámaras analógicas",
