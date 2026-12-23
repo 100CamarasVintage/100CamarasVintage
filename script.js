@@ -344,8 +344,10 @@ shareCopy.addEventListener('click', async () => {
 // Al abrir una publicación se suma un paso al historial, así el botón "atrás"
 // del celular la cierra y vuelve al catálogo en vez de salir de la página.
 let modalPushedHistory = false;
+let modalShownId = null;
 
 function openModal(item, fromHash) {
+  modalShownId = item.id;
   currentItem = item;
   currentPhotoIndex = 0;
   modalCategory.textContent = Array.isArray(item.category) ? item.category.join(' · ') : (item.category || '');
@@ -520,8 +522,10 @@ function openFromHash() {
 
 // Botón "atrás": si la publicación está abierta y ya no hay #producto, se cierra.
 function onHistoryChange() {
-  if (/^#producto-\d+$/.test(location.hash)) {
-    if (modalOverlay.hidden) openFromHash();
+  const m = location.hash.match(/^#producto-(\d+)$/);
+  const item = m ? ITEMS.find(i => i.id === Number(m[1])) : null;
+  if (item) {
+    if (modalOverlay.hidden || modalShownId !== item.id) openModal(item, true);
   } else if (!modalOverlay.hidden) {
     modalPushedHistory = false;
     hideModal();
