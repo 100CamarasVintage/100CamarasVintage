@@ -539,3 +539,23 @@ window.addEventListener('popstate', onHistoryChange);
 renderCategoryBar();
 applyFilter();
 openFromHash();
+
+// En celular la cruz se saca de la ventana que scrollea y se pone directo en el
+// fondo oscuro: Safari de iPhone recorta lo que queda fijo dentro de una ventana
+// con scroll, y por eso la cruz no se veía. En la compu queda como siempre.
+(function () {
+  const mqMobile = window.matchMedia('(max-width: 720px)');
+  const pairs = [...document.querySelectorAll('.modal-overlay')].map(overlay => {
+    const btn = overlay.querySelector('.modal-close');
+    return btn ? { overlay, btn, box: btn.parentElement } : null;
+  }).filter(Boolean);
+  function placeCloseButtons() {
+    pairs.forEach(({ overlay, btn, box }) => {
+      if (mqMobile.matches) { if (btn.parentElement !== overlay) overlay.prepend(btn); }
+      else if (btn.parentElement !== box) box.prepend(btn);
+    });
+  }
+  placeCloseButtons();
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', placeCloseButtons);
+  else if (mqMobile.addListener) mqMobile.addListener(placeCloseButtons);
+})();
