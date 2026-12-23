@@ -704,7 +704,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 720px) {
-  .modal { grid-template-columns: 1fr; max-height: 92vh; }
+  .modal { grid-template-columns: 1fr; }
   .modal-gallery { min-height: unset; }
   .modal-image { height: auto; max-height: 48vh; }
 }
@@ -950,3 +950,34 @@ a { color: inherit; }
 .share-label { width: 100%; font-size: 13px; color: var(--ink-soft, #5a4f45); text-transform: uppercase; letter-spacing: .06em; }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--forest, #2e4a3b); border: 2px solid var(--forest, #2e4a3b); border-radius: 4px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .share-btn:hover { background: var(--forest, #2e4a3b); color: #fff; }
+
+/* ---------- Ventana de publicación en celular (arreglo iPhone) ---------- */
+/* La ventana nunca es más alta que la pantalla visible (en iPhone 100vh incluye
+   la barra del navegador, por eso se usa el alto del overlay / dvh). */
+.modal, .about-modal, .buy-modal, .info-modal { max-height: 100%; }
+
+/* ---------- Celular (iPhone y Android) ---------- */
+@media (max-width: 720px) {
+  .modal-overlay {
+    padding:
+      calc(64px + env(safe-area-inset-top, 0px))
+      calc(14px + env(safe-area-inset-right, 0px))
+      calc(18px + env(safe-area-inset-bottom, 0px))
+      calc(14px + env(safe-area-inset-left, 0px));
+  }
+  /* La cruz queda fija arriba, fuera de la ventana y siempre a mano */
+  .modal-close {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.35);
+    z-index: 110;
+  }
+  .modal-image { max-height: 42vh; max-height: 42dvh; }
+  .modal-info { padding: 20px 18px 24px; }
+  .share-row { margin-top: 10px; }
+}

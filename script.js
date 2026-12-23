@@ -341,7 +341,11 @@ shareCopy.addEventListener('click', async () => {
   setTimeout(() => { shareCopyText.textContent = 'Copiar link'; }, 2000);
 });
 
-function openModal(item) {
+// Al abrir una publicación se suma un paso al historial, así el botón "atrás"
+// del celular la cierra y vuelve al catálogo en vez de salir de la página.
+let modalPushedHistory = false;
+
+function openModal(item, fromHash) {
   currentItem = item;
   currentPhotoIndex = 0;
   modalCategory.textContent = Array.isArray(item.category) ? item.category.join(' · ') : (item.category || '');
@@ -366,13 +370,27 @@ function openModal(item) {
   showPhoto(0);
   modalOverlay.hidden = false;
   document.body.style.overflow = 'hidden';
-  history.replaceState(null, '', `#producto-${item.id}`);
+  const hash = `#producto-${item.id}`;
+  if (fromHash === true || location.hash === hash) {
+    modalPushedHistory = false;
+  } else {
+    history.pushState({ modal: item.id }, '', hash);
+    modalPushedHistory = true;
+  }
+}
+
+function hideModal() {
+  modalOverlay.hidden = true;
+  document.body.style.overflow = '';
 }
 
 function closeModal() {
-  modalOverlay.hidden = true;
-  document.body.style.overflow = '';
-  if (location.hash.startsWith('#producto-')) {
+  if (modalOverlay.hidden) return;
+  hideModal();
+  if (modalPushedHistory) {
+    modalPushedHistory = false;
+    history.back();
+  } else if (location.hash.startsWith('#producto-')) {
     history.replaceState(null, '', location.pathname + location.search);
   }
 }
@@ -497,10 +515,21 @@ function openFromHash() {
   if (!m) return;
   const id = Number(m[1]);
   const item = ITEMS.find(i => i.id === id);
-  if (item) openModal(item);
+  if (item) openModal(item, true);
 }
 
-window.addEventListener('hashchange', openFromHash);
+// Botón "atrás": si la publicación está abierta y ya no hay #producto, se cierra.
+function onHistoryChange() {
+  if (/^#producto-\d+$/.test(location.hash)) {
+    if (modalOverlay.hidden) openFromHash();
+  } else if (!modalOverlay.hidden) {
+    modalPushedHistory = false;
+    hideModal();
+  }
+}
+
+window.addEventListener('hashchange', onHistoryChange);
+window.addEventListener('popstate', onHistoryChange);
 
 // init
 renderCategoryBar();
