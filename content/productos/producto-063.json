@@ -2,7 +2,7 @@
   "id": 63,
   "title": "Kodak 1A Junior, funciona",
   "price": "$150.000",
-  "hidden": false,
+  "hidden": true,
   "category": [
     "Cámaras de fuelle",
     "Kodak"

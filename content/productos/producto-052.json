@@ -2,7 +2,7 @@
   "id": 52,
   "title": "Agfa Billy Record",
   "price": "$110.000",
-  "hidden": false,
+  "hidden": true,
   "category": [
     "Cámaras de fuelle"
   ],

@@ -2,7 +2,7 @@
   "id": 215,
   "title": "Zeiss Ikon para deco",
   "price": "$130.000",
-  "hidden": false,
+  "hidden": true,
   "category": [
     "Cámaras de fuelle",
     "Para deco o restauración"
